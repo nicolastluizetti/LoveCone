@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pedidos - Administração</title><link rel="stylesheet" th:href="@{/styles.css}"></head>
+<body><main><section class="admin-panel"><div class="admin-header"><h1>Pedidos recebidos</h1><a th:href="@{/admin}">Voltar ao painel</a></div>
+<p th:if="${#lists.isEmpty(pedidos)}">Nenhum pedido recebido ainda.</p>
+<table th:unless="${#lists.isEmpty(pedidos)}"><thead><tr><th>Cliente</th><th>CEP</th><th>Entrega</th><th>Total</th></tr></thead><tbody><tr th:each="pedido : ${pedidos}"><td th:text="${pedido.nome}">Cliente</td><td th:text="${pedido.cep}">CEP</td><td th:text="${pedido.opcao}">Opção</td><td th:text="${pedido.valorDoces}">0</td></tr></tbody></table>
+</section></main></body></html>

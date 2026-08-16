@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Doce - LoveCone</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ff85a2;
+            font-family: sans-serif;
+            text-shadow: 0 2px 10px rgba(255, 133, 162, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #ffd8e2;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group textarea {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ff85a2;
+            box-shadow: 0 0 8px rgba(255, 133, 162, 0.5);
+        }
+
+        .form-group input[type="file"] {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: #ffd8e2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: #ff85a2;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b8b, #ff85a2);
+            border: none;
+            border-radius: 30px;
+            color: #white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.6);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ffd8e2;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #ff85a2;
+        }
+
+        .error-message {
+            background-color: rgba(255, 75, 75, 0.2);
+            border: 1px solid #ff4b4b;
+            color: #ff9e9e;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+			<li><a th:href="@{/index}">Home</a></li>
+						<li><a th:href="@{/about}">Sobre</a></li>
+						<li><a th:href="@{/candy}">Doces</a></li>
+						<li><a th:href="@{/order}">Pedidos</a></li>
+			            <li><a th:href="@{/contact}">Contato</a></li>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+        </ul>
+    </nav>
+
+    <main>
+        <div class="form-container">
+            <h2 class="form-title">Cadastrar Novo Doce</h2>
+            
+            <div class="error-message" th:if="${param.error != null}" 
+                 th:text="${param.error[0] == 'imagem_obrigatoria' ? 'A foto de demonstração do doce é obrigatória!' : 'Ocorreu um erro ao fazer o upload da imagem.'}">
+            </div>
+
+            <form th:action="@{/candy/new}" th:object="${doce}" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="nome">Nome do Doce:</label>
+                    <input type="text" id="nome" th:field="*{nome}" placeholder="Ex: Bolo de Pote de Ninho" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="valor1">Preço 1 (Ex: R$ 15,00):</label>
+                    <input type="number" id="valor1" th:field="*{valor1}" step="0.01" min="0" placeholder="15.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="valor2">Preço 2 (Ex: R$ 18,00):</label>
+                    <input type="number" id="valor2" th:field="*{valor2}" step="0.01" min="0" placeholder="18.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição:</label>
+                    <textarea id="descricao" th:field="*{descricao}" rows="4" placeholder="Descreva os sabores, camadas e texturas do doce..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">Foto de Demonstração (imagem):</label>
+                    <!-- Campo file obrigatório para upload da foto -->
+                    <input type="file" id="file" name="file" accept="image/*" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Salvar Doce</button>
+            </form>
+
+            <a th:href="@{/candy}" class="back-link">⬅ Voltar para Nossos Doces</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LoveCone. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveCone - Home</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">>
+</head>
+<body>	  
+
+        <button class="btn-continue" id="btnContinue" style="display: none;">
+            Ir para página principal
+        </button>
+    </div>
+
+    <nav>
+        <ul>
+			<img class="logo" th:src="@{/imagem/logo4.png}" alt="LoveCone">
+            <li class="admin-nav"><a th:href="@{/admin}" title="Acesso restrito à administração">Área administrativa</a></li>
+            <li><a th:href="@{/index}">Home</a></li>
+            <li><a th:href="@{/about}">Sobre</a></li>		
+            <li><a th:href="@{/candy}">Doces</a></li>
+            <li><a th:href="@{/order}">Pedidos</a></li>
+            <li><a th:href="@{/contact}">Contato</a></li>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Bem-vindo ao LoveCone!</h1>
+        <p>A LoveCone nasceu da paixão pela confeitaria artesanal e do desejo de transformar ingredientes de qualidade em momentos especiais. Idealizada por uma confeiteira dedicada, que vem aperfeiçoando suas técnicas ao longo dos anos, a marca une criatividade, carinho e atenção aos detalhes para oferecer doces que encantam tanto pelo sabor quanto pela apresentação.
+
+Cada receita é preparada artesanalmente, com cuidado em cada etapa do processo, buscando proporcionar uma experiência única em cada mordida. A LoveCone acredita que um bom doce vai além do paladar: ele cria memórias, celebra conquistas e torna qualquer ocasião ainda mais especial.
+
+Com um olhar inovador e o compromisso de entregar sempre o melhor, a LoveCone está em constante evolução, desenvolvendo novas combinações de sabores e produtos que surpreendem e conquistam seus clientes.
+
+Seja para presentear alguém especial, celebrar uma data importante ou simplesmente adoçar o seu dia, a LoveCone está pronta para levar até você qualidade, dedicação e muito amor em cada criação.
+
+visite nosso instagram pela pagina de contato
+
+</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LoveCone. Todos os direitos reservados.</p>
+    </footer>
+
+    <script th:src="@{/script.js}"></script>
+</body>
+
+
+
+</html>

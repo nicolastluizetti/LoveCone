@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel administrativo - LoveCone</title><link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <section class="admin-panel">
+        <div class="admin-header"><h1>Painel LoveCone</h1><form th:action="@{/logout}" method="post"><button type="submit">Sair</button></form></div>
+        <p>Gerencie o conteúdo e acompanhe os pedidos recebidos.</p>
+        <div class="admin-cards">
+            <a th:href="@{/admin/doces}"><strong th:text="${totalDoces}">0</strong><span>doces cadastrados</span></a>
+            <a th:href="@{/admin/pedidos}"><strong th:text="${totalPedidos}">0</strong><span>pedidos recebidos</span></a>
+        </div>
+        <a th:href="@{/index}">Ver site público</a>
+    </section>
+</main>
+</body>
+</html>

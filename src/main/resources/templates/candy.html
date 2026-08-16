@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces - LoveCone</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+			<li><a th:href="@{/index}">Home</a></li>
+						<li><a th:href="@{/about}">Sobre</a></li>
+						<li><a th:href="@{/candy}">Doces</a></li>
+						<li><a th:href="@{/order}">Pedidos</a></li>
+			            <li><a th:href="@{/contact}">Contato</a></li>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+        </ul>
+    </nav>
+
+    <main>
+        <section class="candy-hero">
+            <h1>Nossos Doces</h1>
+            <p style="color: antiquewhite;">Conheça nossa deliciosa seleção de doces artesanais e descubra os sabores que encantam cada cliente.</p>
+        </section>
+
+        <section class="slider-section" aria-label="Carrossel de produtos">
+            <p th:if="${#lists.isEmpty(doces)}">Em breve, novos doces estarão disponíveis.</p>
+            <div class="slider-controls">
+                <button class="slider-btn prev" type="button" aria-label="Slide anterior">&#10094;</button>
+
+                <div class="slider-view">
+                    <article th:each="doce, iter : ${doces}" 
+                             th:class="${iter.first} ? 'slide active' : 'slide'">
+                        <a class="slide-image" th:href="@{${doce.imagem}}" target="_blank" rel="noopener noreferrer">
+							<img class="logo" th:src="@{${doce.imagem}}">
+                        </a>
+                        <div class="slide-content">
+                            <h3 th:text="${doce.nome}">Nome do Doce</h3>
+                            <p th:text="${doce.descricao}">Descrição do Doce</p>
+                            <p style="color: #ff85a2; font-weight: bold;" th:text="'Preço unitário: R$ ' + ${#numbers.formatDecimal(doce.valor1, 1, 'POINT', 2, 'COMMA')} + ' / R$ ' + ${#numbers.formatDecimal(doce.valor2, 1, 'POINT', 2, 'COMMA')}"></p>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="slider-btn next" type="button" aria-label="Próximo slide">&#10095;</button>
+            </div>
+
+            <div class="slider-dots" role="tablist" aria-label="Selecionar slide">
+                <button th:each="doce, iter : ${doces}" 
+                        th:class="${iter.first} ? 'dot active' : 'dot'" 
+                        type="button" 
+                        th:data-slide="${iter.index}" 
+                        th:aria-label="'Ir para o slide ' + (${iter.index} + 1)"></button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LoveCone. Todos os direitos reservados.</p>
+    </footer>
+
+    <script th:src="@{/script.js}"></script>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const dots = Array.from(document.querySelectorAll('.dot'));
+        const prevButton = document.querySelector('.slider-btn.prev');
+        const nextButton = document.querySelector('.slider-btn.next');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            if (slides.length === 0) return;
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle('active', slideIndex === currentSlide);
+            });
+
+            dots.forEach((dot, dotIndex) => {
+                dot.classList.toggle('active', dotIndex === currentSlide);
+            });
+        }
+
+        prevButton?.addEventListener('click', () => showSlide(currentSlide - 1));
+        nextButton?.addEventListener('click', () => showSlide(currentSlide + 1));
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                showSlide(Number(dot.dataset.slide));
+            });
+        });
+
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+    </script>
+</body>
+</html>

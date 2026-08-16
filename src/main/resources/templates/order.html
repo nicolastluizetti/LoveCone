@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - LoveCone</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">>
+</head>
+<body>
+    <nav>
+        <ul>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+			<li><a th:href="@{/index}">Home</a></li>
+						<li><a th:href="@{/about}">Sobre</a></li>
+						<li><a th:href="@{/candy}">Doces</a></li>
+						<li><a th:href="@{/order}">Pedidos</a></li>
+			            <li><a th:href="@{/contact}">Contato</a></li>
+            <img class="logo" th:src="@{/imagem/logo4.png}">
+        </ul>
+    </nav>
+
+    <main>
+        <section class="order-hero">
+            <h1>Faça Seu Pedido</h1>
+        </section>
+
+        <form class="order-form" id="orderForm">
+            <label for="name">Nome Completo:</label>
+            <input type="text" id="name" name="name" required pattern="[A-Za-zÀ-ÿ\s]+" title="Digite apenas letras e espaços">
+
+            <label for="cep">CEP:</label>
+<input
+    type="text"
+    id="cep"
+    name="cep"
+    maxlength="9"
+    placeholder="00000-000"
+    required>
+
+<label for="street">Rua:</label>
+<input
+    type="text"
+    id="street"
+    name="street"
+    placeholder="Digite o nome da rua"
+    required>
+
+<label for="number">Número:</label>
+<input
+    type="text"
+    id="number"
+    name="number"
+    placeholder="123"
+    required>
+
+<label for="complement">Complemento:</label>
+<input
+    type="text"
+    id="complement"
+    name="complement"
+    placeholder="Casa, Apto, Bloco...">
+
+<div class="delivery-row">
+    <div class="delivery-label">
+        <label>Opção de Entrega:</label>
+    </div>
+    <div class="delivery-option">
+        <label class="radio-option"><input type="radio" name="deliveryOption" value="pickup" checked> Retirada</label>
+        <label class="radio-option"><input type="radio" name="deliveryOption" value="delivery"> Entrega</label>
+    </div>
+</div>
+
+
+
+<div id="orderTotalContainer" class="order-total-container">
+    <p>Total dos produtos: R$ <strong id="productTotal">0,00</strong></p>
+    <p>Total do pedido: R$ <strong id="orderTotal">0,00</strong></p>
+</div>
+
+<label for="district">Bairro:</label>
+<input
+    type="text"
+    id="district"
+    name="district"
+    readonly>
+
+<label for="city">Cidade:</label>
+<input
+    type="text"
+    id="city"
+    name="city"
+    readonly>
+
+<label for="state">Estado:</label>
+<input
+    type="text"
+    id="state"
+    name="state"
+    readonly>
+
+<input
+    type="hidden"
+    id="fullAddress"
+    name="fullAddress">
+
+            <label>Produtos:</label>
+            <div class="product-options">
+
+                <label class="checkbox-option">
+                    <input type="checkbox" name="products" value="Oreo Surprise" data-product="Oreo Surprise">
+                    Oreo Surprise
+                </label>
+                <div class="quantity-field" data-for="Oreo Surprise">
+                    <label for="flavor-oreo">Escolha o Sabor:</label>
+                    <select id="flavor-oreo" name="flavor-oreo" class="flavor-select" data-product="Oreo Surprise">
+                        <option value="Sabor 1" data-price="15.00">Sabor 1 - R$ 15,00</option>
+                        <option value="Sabor 2" data-price="18.00">Sabor 2 - R$ 18,00</option>
+                    </select>
+
+                    <label for="quantity-oreo">Quantidade:</label>
+                    <input type="number" id="quantity-oreo" name="quantity-oreo" class="quantity-input" min="1" value="1" data-product="Oreo Surprise">
+                    
+                    <p class="price-display" data-product="Oreo Surprise">Preço: <strong>R$ 15,00</strong></p>
+                </div>
+
+                <!-- Copo de Felicidade -->
+                <label class="checkbox-option">
+                    <input type="checkbox" name="products" value="Copo de Felicidade" data-product="Copo de Felicidade">
+                    Copo de Felicidade
+                </label>
+                <div class="quantity-field" data-for="Copo de Felicidade">
+                    <label for="flavor-copo">Escolha o Sabor:</label>
+                    <select id="flavor-copo" name="flavor-copo" class="flavor-select" data-product="Copo de Felicidade">
+                        <option value="Sabor 1" data-price="15.00">Sabor 1 - R$ 15,00</option>
+                        <option value="Sabor 2" data-price="18.00">Sabor 2 - R$ 18,00</option>
+                    </select>
+
+                    <label for="quantity-copo">Quantidade:</label>
+                    <input type="number" id="quantity-copo" name="quantity-copo" class="quantity-input" min="1" value="1" data-product="Copo de Felicidade">
+                    
+                    <p class="price-display" data-product="Copo de Felicidade">Preço: <strong>R$ 15,00</strong></p>
+                </div>
+
+                <!-- Bolo de Pote -->
+                <label class="checkbox-option">
+                    <input type="checkbox" name="products" value="Bolo de Pote" data-product="Bolo de Pote">
+                    Bolo de Pote
+                </label>
+                <div class="quantity-field" data-for="Bolo de Pote">
+                    <label for="flavor-bolo">Escolha o Sabor:</label>
+                    <select id="flavor-bolo" name="flavor-bolo" class="flavor-select" data-product="Bolo de Pote">
+                        <option value="Sabor 1" data-price="15.00">Sabor 1 - R$ 15,00</option>
+                        <option value="Sabor 2" data-price="18.00">Sabor 2 - R$ 18,00</option>
+                    </select>
+
+                    <label for="quantity-bolo">Quantidade:</label>
+                    <input type="number" id="quantity-bolo" name="quantity-bolo" class="quantity-input" min="1" value="1" data-product="Bolo de Pote">
+                    
+                    <p class="price-display" data-product="Bolo de Pote">Preço: <strong>R$ 15,00</strong></p>
+                </div>
+
+                <!-- Cápsula Artesanal de Café -->
+                <label class="checkbox-option">
+                    <input type="checkbox" name="products" value="Cápsula Artesanal de Café" data-product="Cápsula Artesanal de Café">
+                    Cápsula Artesanal de Café
+                </label>
+                <div class="quantity-field" data-for="Cápsula Artesanal de Café">
+                    <label for="flavor-capsula">Escolha o Sabor:</label>
+                    <select id="flavor-capsula" name="flavor-capsula" class="flavor-select" data-product="Cápsula Artesanal de Café">
+                        <option value="Sabor 1" data-price="15.00">Sabor 1 - R$ 15,00</option>
+                        <option value="Sabor 2" data-price="18.00">Sabor 2 - R$ 18,00</option>
+                    </select>
+
+                    <label for="quantity-capsula">Quantidade:</label>
+                    <input type="number" id="quantity-capsula" name="quantity-capsula" class="quantity-input" min="1" value="1" data-product="Cápsula Artesanal de Café">
+                    
+                    <p class="price-display" data-product="Cápsula Artesanal de Café">Preço: <strong>R$ 15,00</strong></p>
+                </div>
+            </div>
+
+            <label for="date">Data Desejada:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="message">Mensagem Adicional:</label>
+            <textarea id="message" name="message" rows="4" placeholder="adicione informações que desejar"></textarea>
+
+            <button type="submit">Enviar Pedido</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LoveCone. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="scrip.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=SUA_API_KEY_AQUI&libraries=places&callback=initAutocomplete" async defer></script>
+</body>
+</html>
